@@ -1,0 +1,33 @@
+﻿@using SteakHouseMirac.Areas.ViewModels.User
+@model AdminUserViewModel
+
+<div class="container rounded-lg  shadow-lg" style="margin-top:50px;margin-bottom:100px;">
+    <p class="text-center" style="font-size:40px; font-weight:700;">Are You Sure ?</p>
+
+    <table class="table">
+        <thead class="thead-dark">
+            <tr>
+                <th scope="col">Username</th>
+                <th scope="col">Email</th>
+                <th scope="col">Actions</th>
+
+            </tr>
+        </thead>
+        <tbody>
+
+            <tr>
+                <td>@Model.Username</td>
+                <td>@Model.Email</td>
+                <td>
+                    <form method="post">
+                        <a class="btn btn-outline-warning rounded-pill" asp-area="Admin" asp-controller="User" asp-action="Index">Back To list</a>
+                        <button type="submit" class="btn btn-outline-danger rounded-pill" asp-area="Admin" asp-controller="User" asp-action="Delete" asp-route-id="@Model.Id">Delete</button>
+                    </form>
+
+                </td>
+
+            </tr>
+
+        </tbody>
+    </table>
+</div>

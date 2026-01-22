@@ -1,0 +1,21 @@
+﻿@using SteakHouseMirac.Areas.ViewModels
+@model AdminPositionModel
+
+<div class="container rounded-lg  shadow-lg" style="margin-top:50px;margin-bottom:100px;">
+    <p class="text-center" style="font-size:50px; font-weight:700;">Update Position</p>
+
+    <form method="post">
+        <div asp-validation-summary="All"></div>
+        <div class="form-group">
+            <label asp-for="Name">Name</label>
+            <input asp-for="Name" class="form-control" placeholder="Enter Name">
+        </div>
+        <button type="submit" class="btn btn-outline-primary rounded-pill" style="margin:20px">Submit</button>
+        <a class="btn btn-outline-warning rounded-pill" asp-area="Admin" asp-controller="Position" asp-action="Index">Back To List</a>
+
+    </form>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_AdminValidationScriptsPartial");
+}

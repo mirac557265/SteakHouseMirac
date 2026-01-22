@@ -1,0 +1,32 @@
+﻿@using SteakHouseMirac.Areas.ViewModels
+@using SteakHouseMirac.Areas.ViewModels.Chef
+@model List<AdminPositionModel>
+
+<div class="container rounded-lg  shadow-lg" style="margin-top:50px;margin-bottom:100px;">
+    <p class="text-center" style="font-size:50px; font-weight:700;"> Position List</p>
+    <a class="btn btn-outline-success rounded-pill" asp-area="Admin" asp-controller="Position" asp-action="Create" style="margin:15px">+ Create position</a>
+
+    <table class="table">
+        <thead class="thead-dark">
+            <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Actions</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var position in Model)
+            {
+                <tr>
+                    <td>@position.Name</td>
+                    <td>
+                        <a class="btn btn-outline-warning rounded-pill" asp-area="Admin" asp-controller="Position" asp-action="Update" asp-route-id="@position.Id">Update</a>
+                        <a class="btn btn-outline-danger rounded-pill" asp-area="Admin" asp-controller="Position" asp-action="Delete" asp-route-id="@position.Id">Delete</a>
+
+                    </td>
+
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

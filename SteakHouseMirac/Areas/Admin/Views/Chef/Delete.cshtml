@@ -1,0 +1,37 @@
+﻿@using SteakHouseMirac.Areas.ViewModels.Chef
+@model AdminChefViewModel
+
+<div class="container rounded-lg  shadow-lg" style="margin-top:50px;margin-bottom:100px;">
+    <p class="text-center" style="font-size:40px; font-weight:700;">Are You Sure ?</p>
+
+    <table class="table">
+        <thead class="thead-dark">
+            <tr>
+                <th scope="col">Image</th>
+                <th scope="col">Id</th>
+                <th scope="col">Name</th>
+                <th scope="col">Position</th>
+                <th scope="col">Actions</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            
+                <tr>
+                    <th scope="row"><img src="/images/@Model.ImagePath" alt="Alternate Text" class="rounded-circle" width="50" height="50" /></th>
+                    <td>@Model.Id</td>
+                    <td>@Model.Name</td>
+                    <td>@Model.PositionName</td>
+                    <td>
+                        <form method="post">
+                            <a class="btn btn-outline-warning rounded-pill" asp-area="Admin" asp-controller="Chef" asp-action="Index" >Back To list</a>
+                            <button type="submit" class="btn btn-outline-danger rounded-pill" asp-area="Admin" asp-controller="Chef" asp-action="Delete" asp-route-id="@Model.Id">Delete</button>
+                        </form>
+
+                    </td>
+
+                </tr>
+            
+        </tbody>
+    </table>
+</div>

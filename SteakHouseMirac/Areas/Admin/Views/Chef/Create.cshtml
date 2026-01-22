@@ -1,0 +1,31 @@
+﻿@using SteakHouseMirac.Areas.ViewModels.Chef
+@model AdminChefCreateModel
+
+<div class="container rounded-lg  shadow-lg" style="margin-top:50px;margin-bottom:100px;">
+    <p class="text-center" style="font-size:50px; font-weight:700;">Create Chef</p>
+
+    <form method="post" enctype="multipart/form-data">
+        <div asp-validation-summary="All"></div>
+        <div class="form-group">
+            <label asp-for="Name">Name</label>
+            <input asp-for="Name" class="form-control" placeholder="Enter Name">
+        </div>
+        <div class="form-group">
+            <label asp-for="Image">Image</label>
+            <input asp-for="Image" class="form-control" placeholder="Enter Image">
+        </div>
+        <div class="form-group">
+            <label asp-for="PositionId">Position</label>
+            <select class="form-control" asp-for="PositionId" asp-items="ViewBag.Positions">
+                <option value="">Select Position</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-outline-primary rounded-pill" style="margin:20px">Submit</button>
+        <a class="btn btn-outline-warning rounded-pill" asp-area="Admin" asp-controller="Chef" asp-action="Index" >Back To List</a>
+
+    </form>
+</div>
+
+@section Scripts{
+    @await Html.PartialAsync("_AdminValidationScriptsPartial");
+}
